@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="ja" style="background:#060a0e">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Shields Scene Generator</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400&display=swap');
+  :root{
+    --bg:#060a0e;--panel:#0d1318;--border:#1a2028;--border2:#2a3040;
+    --text:#c8d8e0;--muted:#4a6070;--dim:#1a2530;
+    --accent:#67e8f9;--accent2:#fcd34d;--accent3:#86efac;
+    --mono:'DM Mono',monospace;--serif:'DM Serif Display',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#060a0e}
+  body{background:var(--bg);color:var(--text);font-family:var(--mono);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 20px 60px}
+  header{text-align:center;margin-bottom:36px}
+  .eyebrow{font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  h1{font-family:var(--serif);font-style:italic;font-size:clamp(26px,5vw,42px);color:#fff;font-weight:400;line-height:1.1;margin-bottom:4px}
+  h1 span{color:var(--accent)}
+  .subtitle{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.15em}
+  .counter{font-size:10px;color:var(--dim);margin-top:8px;letter-spacing:.2em}
+  .card{width:100%;max-width:560px;background:var(--panel);border:1px solid var(--border);padding:32px;margin-bottom:20px}
+  .empty-state{text-align:center;padding:40px 0;color:var(--dim)}
+  .empty-icon{font-size:40px;margin-bottom:12px;opacity:.5}
+  .empty-text{font-size:12px;line-height:1.7;letter-spacing:.05em}
+  .fields{display:flex;flex-direction:column;gap:16px;margin-bottom:28px}
+  .field{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
+  .field-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:4px;line-height:1.4}
+  .field-value{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.4}
+  .rare-badge{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;padding:1px 6px;border:1px solid currentColor;opacity:.6;margin-left:8px;vertical-align:middle;font-style:normal}
+  .divider{border:none;border-top:1px solid var(--border);margin-bottom:20px}
+  .prompt-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .prompt-text{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.9;margin-bottom:14px;word-break:break-word}
+  .copy-btn{background:transparent;border:1px solid var(--border2);color:var(--muted);padding:7px 18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:var(--mono);transition:all .15s}
+  .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .copy-btn.copied{border-color:var(--accent3);color:var(--accent3)}
+  .generate-btn{width:100%;max-width:560px;background:transparent;border:1px solid #1a3040;color:var(--accent);padding:16px;font-size:11px;letter-spacing:.35em;text-transform:uppercase;cursor:pointer;font-family:var(--mono);transition:all .2s;margin-bottom:12px}
+  .generate-btn:hover{background:#0a1820;border-color:var(--accent)}
+  .save-btn{width:100%;max-width:560px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:12px;font-size:10px;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;font-family:var(--mono);transition:all .2s;margin-bottom:40px}
+  .save-btn:hover{border-color:var(--border2);color:var(--text)}
+  .saved-section{width:100%;max-width:560px}
+  .saved-title{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+  .saved-item{background:var(--panel);border:1px solid var(--border);padding:12px 16px;margin-bottom:8px;font-size:11px;color:var(--muted);line-height:1.7;cursor:pointer;transition:border-color .15s}
+  .saved-item:hover{border-color:var(--border2);color:var(--text)}
+  footer{margin-top:20px;font-size:10px;color:var(--dim);letter-spacing:.15em;text-align:center}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .animate-in{animation:fadeIn .3s ease forwards}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">MV Location · Prompt Generator</div>
+  <h1>South <span>Shields</span></h1>
+  <div class="subtitle">Cinematic Scene Generator</div>
+  <div class="counter" id="counter">— generated</div>
+  <div style="margin-top:14px;font-size:9px;letter-spacing:.2em;color:#2a3a4a;text-transform:uppercase;font-family:'DM Mono',monospace">theme · as if something unheard is still present</div>
+</header>
+
+<div class="card">
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🎬</div>
+    <div class="empty-text">ボタンを押してシーンを生成<br>MV撮影用ロケーションプロンプト</div>
+  </div>
+  <div id="result" style="display:none"></div>
+</div>
+
+<button class="generate-btn" onclick="generate()">GENERATE SCENE</button>
+<button class="save-btn" onclick="savePrompt()" id="saveBtn" style="display:none">SAVE THIS SCENE</button>
+
+<div class="saved-section" id="savedSection" style="display:none">
+  <div class="saved-title">Saved Scenes</div>
+  <div id="savedList"></div>
+</div>
+
+<footer>South Shields · MV Scene Generator · cinematic prompts</footer>
+
+<script>
+let generated = 0;
+let currentPrompt = "";
+
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+const LOCATIONS = [
+  // Landmarks
+  "Marsden Rock sea stack, dramatic coastal cliff","South Pier lighthouse at the mouth of the River Tyne",
+  "Sandhaven Beach, wide sandy shore","Ocean Beach Pleasure Park, vintage fairground rides",
+  "The Leas clifftop coastal path","Arbeia Roman Fort ruins",
+  "South Shields Market Place, historic town centre","Mill Dam riverside quayside",
+  "Gypsies Green seafront promenade","Harton Village, quiet suburban streets",
+  "Westoe Village green","South Marine Park bandstand and lake",
+  "North Marine Park rose garden","Trow Rocks rocky shoreline",
+  "Lizard Point headland","Souter Lighthouse on the cliff edge",
+  // Coast & Sea
+  "windswept beach at low tide, vast expanse of wet sand",
+  "rocky shoreline with crashing North Sea waves",
+  "coastal cliff path overlooking grey sea",
+  "empty beach at dawn, footprints in sand",
+  "seafront promenade with Victorian railings",
+  "breakwater with spray from heavy waves",
+  "tidal pools among barnacled rocks",
+  "sand dunes with marram grass",
+  "fishing boats moored in harbour",
+  "river mouth where Tyne meets the sea",
+  // Harbour & Industrial
+  "working harbour with tugboats and cargo vessels",
+  "old quayside with rusting bollards and iron chains",
+  "derelict shipyard building with broken windows",
+  "riverside warehouse with peeling paint",
+  "narrow cobblestone alley near the docks",
+  "industrial waterfront at dusk",
+  "ferry terminal waiting area",
+  "fish quay market stalls at dawn",
+  "old lighthouse keeper cottage",
+  "harbour wall with painted murals",
+  // Streets & Town
+  "rain-slicked high street reflecting neon signs",
+  "Victorian terraced houses on a hill",
+  "empty bus shelter at night",
+  "corner shop with flickering strip light",
+  "pedestrian underpass with graffiti",
+  "residential street with parked cars and bare trees",
+  "church with mossy gravestones",
+  "old cinema facade with missing letters",
+  "charity shop window display",
+  "council estate stairwell with harsh fluorescent light",
+  // Pubs & Interiors
+  "traditional British pub interior, dark wood panelling and brass fixtures",
+  "pub exterior at night with frosted glass windows glowing amber",
+  "empty pub lounge with pool table and fruit machine",
+  "pub beer garden with weathered picnic tables",
+  "working men's club entrance with neon sign",
+  "fish and chip shop interior with steamed windows",
+  "late-night kebab shop with harsh white lighting",
+  "seafront café with condensation on windows",
+  "vintage amusement arcade interior",
+  "old bingo hall with velvet curtains",
+  // Nature & Parks
+  "park bandstand in morning mist",
+  "overgrown railway embankment",
+  "allotment garden in autumn",
+  "municipal park with empty benches",
+  "cliff edge with wild flowers",
+  "woodland path with dappled light",
+  "sports field at twilight",
+  "boating lake with still water reflection",
+  "war memorial in town square",
+  "children's playground at night, deserted swings"
+];
+
+const TIMES = [
+  "golden hour at sunset","blue hour just after sunset","pre-dawn darkness with first light on horizon",
+  "harsh midday overcast light","3am under orange sodium streetlights","late afternoon with long shadows",
+  "early morning fog lifting off the sea","dusk, sky shifting from pink to deep blue",
+  "midnight with moonlight on water","overcast midday, flat diffused light",
+  "dawn breaking over the North Sea","twilight with first stars appearing",
+  "late evening with pub lights spilling onto wet pavement","morning rush hour grey light",
+  "stormy afternoon with dark sky"
+];
+
+const WEATHER = [
+  "heavy North Sea fog rolling in","driving rain with wind-blown puddles",
+  "overcast with brooding grey clouds","rare burst of winter sunshine",
+  "drizzle and low mist","storm approaching, dark churning sky",
+  "clear cold winter day, sharp light","thick sea fret reducing visibility",
+  "light rain on grey sea","gusty wind bending grass and trees",
+  "overcast and oppressive, air heavy with moisture","dramatic storm clouds breaking apart",
+  "snow flurries over the sea","icy clear night with sharp stars",
+  "soft diffused light through thin cloud cover"
+];
+
+const SEASONS = [
+  "bleak midwinter","late autumn with bare trees","early spring, cold and grey",
+  "overcast British summer","November with fallen leaves on wet pavement",
+  "February frost on windows","October with rust-coloured leaves",
+  "March, daffodils struggling in wind","grey August bank holiday",
+  "December with Christmas lights in rain"
+];
+
+const MOODS = [
+  "melancholic and isolated","eerily quiet and still","raw and documentary",
+  "romantically melancholic","haunting and atmospheric","tense and unsettled",
+  "nostalgic and bittersweet","cold and detached","dreamlike and hazy",
+  "stark and desolate","intimate and confessional","gritty and real",
+  "lyrical and contemplative","oppressive and heavy","quietly beautiful"
+];
+
+const CAMERA = [
+  "wide angle 24mm, vast sky dominating frame","50mm lens, natural perspective","85mm portrait lens, shallow depth of field",
+  "long telephoto 200mm, compressed perspective","extreme wide angle, distorted horizon",
+  "handheld, slightly unsteady, documentary feel","locked-off static shot, composed",
+  "low angle looking up at sky","high angle looking down at figure",
+  "through dirty glass, reflections layered","rack focus from foreground to background",
+  "silhouette against bright sky","slow dolly move, subtle motion blur",
+  "extreme close-up of texture and surface","bird's eye view from above"
+];
+
+const STYLE = [
+  "35mm film grain, muted desaturated colour palette","digital cinema, high contrast teal and orange grade",
+  "bleach bypass processing, desaturated with high contrast","vintage Super 8 film aesthetic",
+  "photorealistic cinematic render","neo-noir with deep shadows and cold highlights",
+  "British social realism, unflinching naturalism","painterly with visible brush texture",
+  "infrared photography aesthetic, surreal tones","long exposure with light trails",
+  "dusk photography, highly detailed","hyperrealistic CGI environment",
+  "gritty urban photography style","soft romantic film photography",
+  "stark black and white, high contrast"
+];
+
+const PERCEPTION = [
+  "slight focus drift, as if the lens is struggling to settle",
+  "subtle temporal lag, movement feels delayed",
+  "soft motion blur lingering after stillness",
+  "light flickers unnaturally, barely perceptible",
+  "colors slightly misaligned, like a memory offset",
+  "depth feels inconsistent, foreground and background blending",
+  "visual noise creeping in like analog signal decay",
+  "frame feels almost still, but not completely frozen"
+];
+
+const CORE_FIXED = "as if something unheard is still present";
+
+const CORE_VARIATION = [
+  "a lingering emotional residue that cannot be resolved",
+  "the environment feels shaped by an invisible memory",
+  "as if time refuses to fully move forward"
+];
+
+const FIELD_COLORS = ["#67e8f9","#fcd34d","#86efac","#fda4af","#c084fc","#a5f3fc","#d9f99d","#fed7aa"];
+
+function generate() {
+  generated++;
+  document.getElementById("counter").textContent = `${generated} generated`;
+
+  const location = pick(LOCATIONS);
+  const time = pick(TIMES);
+  const weather = pick(WEATHER);
+  const season = pick(SEASONS);
+  const mood = pick(MOODS);
+  const camera = pick(CAMERA);
+  const style = pick(STYLE);
+
+  const perception = Math.random() < 0.35 ? pick(PERCEPTION) : null;
+
+  const variation = Math.random() < 0.5 ? pick(CORE_VARIATION) : null;
+
+  const parts = [
+    `South Shields, Tyne and Wear, North East England`,
+    location,
+    season,
+    time,
+    weather,
+    `mood: ${mood}`,
+    camera,
+    style,
+    ...(perception ? [perception] : []),
+    CORE_FIXED,
+    ...(variation ? [variation] : []),
+    "cinematic music video background, no people, ultra detailed, high resolution"
+  ];
+
+  currentPrompt = parts.join(", ");
+
+  const fields = [
+    { label: "ロケーション", value: location, color: FIELD_COLORS[0] },
+    { label: "季節", value: season, color: FIELD_COLORS[1] },
+    { label: "時間帯", value: time, color: FIELD_COLORS[2] },
+    { label: "天気", value: weather, color: FIELD_COLORS[3] },
+    { label: "ムード", value: mood, color: FIELD_COLORS[4] },
+    { label: "カメラ", value: camera, color: FIELD_COLORS[5] },
+    { label: "スタイル", value: style, color: FIELD_COLORS[6] },
+  ];
+
+  if (perception) fields.push({ label: "知覚歪曲", value: perception, color: "#c084fc", rare: true });
+
+  const fieldsHTML = fields.map(f => `
+    <div class="field">
+      <div class="field-label">${f.label}</div>
+      <div class="field-value" style="color:${f.color}">${f.value}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("result").innerHTML = `
+    <div class="fields animate-in">${fieldsHTML}</div>
+    <hr class="divider">
+    <div class="prompt-label">画像AIにコピー</div>
+    <div class="prompt-text">${currentPrompt}</div>
+    <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">Copy</button>
+  `;
+
+  document.getElementById("emptyState").style.display = "none";
+  document.getElementById("result").style.display = "block";
+  document.getElementById("saveBtn").style.display = "block";
+}
+
+function copyPrompt() {
+  if (!currentPrompt) return;
+  navigator.clipboard.writeText(currentPrompt).then(() => {
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "Copied ✓"; btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 2000);
+  });
+}
+
+function savePrompt() {
+  if (!currentPrompt) return;
+  let saved = JSON.parse(localStorage.getItem("ss_scene_v1") || "[]");
+  if (saved.includes(currentPrompt)) return;
+  saved.unshift(currentPrompt);
+  localStorage.setItem("ss_scene_v1", JSON.stringify(saved.slice(0, 30)));
+  renderSaved();
+}
+
+function renderSaved() {
+  const saved = JSON.parse(localStorage.getItem("ss_scene_v1") || "[]");
+  const section = document.getElementById("savedSection");
+  const list = document.getElementById("savedList");
+  if (saved.length === 0) { section.style.display = "none"; return; }
+  section.style.display = "block";
+  list.innerHTML = saved.map((p, i) => `<div class="saved-item" data-index="${i}">${p}</div>`).join("");
+  document.querySelectorAll(".saved-item").forEach(el => {
+    el.onclick = () => navigator.clipboard.writeText(saved[el.dataset.index]);
+  });
+}
+
+renderSaved();
+</script>
+
+</body>
+</html>
