@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="ja" style="background:#060a0e">
 <head>
 <meta charset="UTF-8">
@@ -22,29 +21,57 @@
   h1 span{color:var(--accent)}
   .subtitle{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.15em}
   .counter{font-size:10px;color:var(--dim);margin-top:8px;letter-spacing:.2em}
+  .selector-group{width:100%;max-width:560px;margin-bottom:12px}
+  .selector-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .selector{display:flex;gap:8px;width:100%;flex-wrap:wrap}
+  .selector-btn{flex:1;min-width:80px;padding:10px 0;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+  .selector-btn:hover{border-color:var(--border2);color:var(--text)}
+  .selector-btn.active-scene{border-color:var(--accent);color:var(--accent);background:#061418}
+  .selector-btn.active-spring{border-color:#86efac;color:#86efac;background:#061210}
+  .selector-btn.active-summer{border-color:#fcd34d;color:#fcd34d;background:#141008}
+  .selector-btn.active-autumn{border-color:#fb923c;color:#fb923c;background:#140a04}
+  .selector-btn.active-winter{border-color:#93c5fd;color:#93c5fd;background:#060e18}
+  .selector-btn.active-subtle{border-color:#4a6070;color:#4a6070;background:#0a1018}
+  .selector-btn.active-moderate{border-color:#c084fc;color:#c084fc;background:#100818}
+  .selector-btn.active-heavy{border-color:#f9a8d4;color:#f9a8d4;background:#140810}
   .card{width:100%;max-width:560px;background:var(--panel);border:1px solid var(--border);padding:32px;margin-bottom:20px}
   .empty-state{text-align:center;padding:40px 0;color:var(--dim)}
   .empty-icon{font-size:40px;margin-bottom:12px;opacity:.5}
   .empty-text{font-size:12px;line-height:1.7;letter-spacing:.05em}
-  .fields{display:flex;flex-direction:column;gap:16px;margin-bottom:28px}
-  .field{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
-  .field-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-top:4px;line-height:1.4}
-  .field-value{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.4}
-  .rare-badge{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;padding:1px 6px;border:1px solid currentColor;opacity:.6;margin-left:8px;vertical-align:middle;font-style:normal}
+  .fields{display:flex;flex-direction:column;gap:0;margin-bottom:28px}
+  .field-row{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--border)}
+  .field-row:last-child{border-bottom:none}
+  .field-row.is-locked{background:#080e12}
+  .field-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding-top:4px;line-height:1.4}
+  .field-value{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.4}
+  .rare-badge{font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;padding:1px 6px;border:1px solid currentColor;opacity:.7;margin-left:8px;vertical-align:middle;font-style:normal;text-shadow:0 0 6px currentColor}
+  .btn-group{display:flex;gap:4px;align-items:center;flex-shrink:0}
+  .reroll-btn{background:transparent;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:2px 6px;line-height:1;transition:color .15s;flex-shrink:0}
+  .reroll-btn:hover{color:var(--accent)}
+  .lock-btn{background:transparent;border:none;color:var(--dim);font-size:12px;cursor:pointer;padding:2px 3px;line-height:1;transition:all .15s;flex-shrink:0}
+  .lock-btn:hover{color:var(--muted)}
+  .lock-btn.locked{color:var(--accent);text-shadow:0 0 6px var(--accent)}
+  @keyframes rarePulse{0%,100%{box-shadow:0 0 4px #c084fc44,0 0 10px #c084fc22}50%{box-shadow:0 0 10px #c084fc,0 0 24px #c084fc55}}
+  .rare-row{animation:rarePulse 2s ease-in-out infinite;border-color:#2a1f38}
   .divider{border:none;border-top:1px solid var(--border);margin-bottom:20px}
-  .prompt-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-  .prompt-text{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.9;margin-bottom:14px;word-break:break-word}
+  .prompt-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .copy-hint{font-size:9px;color:var(--dim);letter-spacing:.1em;margin-bottom:8px}
+  .prompt-textarea{width:100%;background:#040810;border:1px solid var(--border2);color:var(--muted);font-family:var(--mono);font-size:11px;line-height:1.9;padding:12px;resize:vertical;min-height:110px;margin-bottom:14px;word-break:break-word;cursor:pointer;outline:none}
+  .prompt-textarea:focus{border-color:var(--accent)}
   .copy-btn{background:transparent;border:1px solid var(--border2);color:var(--muted);padding:7px 18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:var(--mono);transition:all .15s}
   .copy-btn:hover{border-color:var(--accent);color:var(--accent)}
   .copy-btn.copied{border-color:var(--accent3);color:var(--accent3)}
-  .generate-btn{width:100%;max-width:560px;background:transparent;border:1px solid #1a3040;color:var(--accent);padding:16px;font-size:11px;letter-spacing:.35em;text-transform:uppercase;cursor:pointer;font-family:var(--mono);transition:all .2s;margin-bottom:12px}
+  .generate-btn{width:100%;max-width:560px;background:transparent;border:1px solid #1a3040;color:var(--accent);padding:18px;font-size:11px;letter-spacing:.35em;text-transform:uppercase;cursor:pointer;font-family:var(--mono);transition:all .2s;margin-bottom:12px}
   .generate-btn:hover{background:#0a1820;border-color:var(--accent)}
   .save-btn{width:100%;max-width:560px;background:transparent;border:1px solid var(--border);color:var(--muted);padding:12px;font-size:10px;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;font-family:var(--mono);transition:all .2s;margin-bottom:40px}
   .save-btn:hover{border-color:var(--border2);color:var(--text)}
   .saved-section{width:100%;max-width:560px}
   .saved-title{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-  .saved-item{background:var(--panel);border:1px solid var(--border);padding:12px 16px;margin-bottom:8px;font-size:11px;color:var(--muted);line-height:1.7;cursor:pointer;transition:border-color .15s}
+  .saved-item{background:var(--panel);border:1px solid var(--border);padding:12px 16px;margin-bottom:8px;font-size:11px;color:var(--muted);line-height:1.7;cursor:pointer;transition:border-color .15s;display:flex;justify-content:space-between;align-items:center;gap:8px}
   .saved-item:hover{border-color:var(--border2);color:var(--text)}
+  .saved-item-text{flex:1;word-break:break-all}
+  .saved-delete{background:transparent;border:none;color:#ef4444;font-size:12px;cursor:pointer;padding:2px 6px;flex-shrink:0;opacity:.6}
+  .saved-delete:hover{opacity:1}
   footer{margin-top:20px;font-size:10px;color:var(--dim);letter-spacing:.15em;text-align:center}
   @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
   .animate-in{animation:fadeIn .3s ease forwards}
@@ -57,18 +84,53 @@
   <h1>South <span>Shields</span></h1>
   <div class="subtitle">Cinematic Scene Generator</div>
   <div class="counter" id="counter">— generated</div>
-  <div style="margin-top:14px;font-size:9px;letter-spacing:.2em;color:#2a3a4a;text-transform:uppercase;font-family:'DM Mono',monospace">theme · as if something unheard is still present</div>
+  <div style="margin-top:14px;font-size:9px;letter-spacing:.2em;color:#1a2a36;text-transform:uppercase;font-family:'DM Mono',monospace">theme · as if something unheard is still present</div>
 </header>
+
+<div class="selector-group">
+  <div class="selector-label">Scene Type</div>
+  <div class="selector">
+    <button class="selector-btn active-scene" id="scene-exterior" onclick="setSceneType('exterior')">🌊 Exterior</button>
+    <button class="selector-btn" id="scene-interior" onclick="setSceneType('interior')">🏠 Interior</button>
+  </div>
+</div>
+
+<div class="selector-group">
+  <div class="selector-label">Season</div>
+  <div class="selector">
+    <button class="selector-btn" data-season="spring" onclick="setSeason('spring')">🌱 Spring</button>
+    <button class="selector-btn" data-season="summer" onclick="setSeason('summer')">☀️ Summer</button>
+    <button class="selector-btn active-autumn" data-season="autumn" onclick="setSeason('autumn')">🍂 Autumn</button>
+    <button class="selector-btn" data-season="winter" onclick="setSeason('winter')">❄️ Winter</button>
+    <button class="selector-btn active-scene" data-season="any" onclick="setSeason('any')">✦ Any</button>
+  </div>
+</div>
+
+<div class="selector-group">
+  <div class="selector-label">Atmosphere Intensity</div>
+  <div class="selector">
+    <button class="selector-btn active-subtle" id="atmo-subtle" onclick="setAtmosphere('subtle')">Subtle</button>
+    <button class="selector-btn" id="atmo-moderate" onclick="setAtmosphere('moderate')">Moderate</button>
+    <button class="selector-btn" id="atmo-heavy" onclick="setAtmosphere('heavy')">Heavy</button>
+  </div>
+</div>
 
 <div class="card">
   <div class="empty-state" id="emptyState">
     <div class="empty-icon">🎬</div>
     <div class="empty-text">ボタンを押してシーンを生成<br>MV撮影用ロケーションプロンプト</div>
   </div>
-  <div id="result" style="display:none"></div>
+  <div id="displayFields" class="fields animate-in" style="display:none"></div>
+  <div id="promptBox" style="display:none">
+    <hr class="divider">
+    <div class="prompt-label">画像AIにコピー</div>
+    <div class="copy-hint">▼ クリックで全選択</div>
+    <textarea class="prompt-textarea" id="finalPrompt" readonly onclick="this.select()"></textarea>
+    <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">Copy</button>
+  </div>
 </div>
 
-<button class="generate-btn" onclick="generate()">GENERATE SCENE</button>
+<button class="generate-btn" onclick="generateAll()">GENERATE SCENE</button>
 <button class="save-btn" onclick="savePrompt()" id="saveBtn" style="display:none">SAVE THIS SCENE</button>
 
 <div class="saved-section" id="savedSection" style="display:none">
@@ -79,436 +141,663 @@
 <footer>South Shields · MV Scene Generator · cinematic prompts</footer>
 
 <script>
+// ==================== STATE ====================
+let currentSceneType = 'exterior';
+let currentSeason = 'autumn';
+let currentAtmosphere = 'subtle';
 let generated = 0;
 let currentPrompt = "";
+let lastVals = {};
+let lockedFields = {};
 
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
-const LOCATIONS = [
-  // === LANDMARKS ===
-  "Marsden Rock sea stack with thousands of seabirds circling at dusk",
-  "Marsden Rock at low tide, exposed base and sea cave entrance",
-  "South Pier lighthouse at the mouth of the River Tyne, storm waves breaking",
-  "Souter Lighthouse standing alone against a raging North Sea storm",
-  "Souter Lighthouse on the cliff edge, beam cutting through sea fret",
-  "Arbeia Roman Fort ruins, ancient stone walls under grey sky",
-  "Ocean Beach Pleasure Park, vintage fairground rides silent and still",
-  "Ocean Beach Pleasure Park at night, neon lights reflected in wet tarmac",
-  "South Shields Market Place, historic town centre on a wet Sunday afternoon",
-  "war memorial in the market square at blue hour, flowers left by unknown hands",
-
-  // === COAST & CLIFFS ===
-  "The Leas clifftop path in thick sea fret, visibility almost zero",
-  "The Leas clifftop coastal path, wind bending the long grass",
-  "Frenchman's Bay, small hidden cove with dramatic rock formations",
-  "Trow Rocks at low tide, exposed rock pools and razor sharp barnacles",
-  "Trow Rocks rocky shoreline, waves retreating over dark stone",
-  "Lizard Point headland, cliff edge with wild flowers and distant sea",
-  "windswept beach at low tide, vast expanse of wet sand stretching to horizon",
-  "rocky shoreline with crashing North Sea waves under leaden sky",
-  "coastal cliff path overlooking grey sea, no one in sight",
-  "empty beach at dawn, single set of footprints in wet sand",
-  "seafront promenade with Victorian iron railings and peeling paint",
-  "breakwater at high tide, spray lifting over the wall",
-  "tidal pools among barnacled rocks, still as mirrors",
-  "sand dunes with marram grass flattened by coastal wind",
-  "Sandhaven Beach, wide sandy shore in flat grey morning light",
+// ==================== LOCATIONS: EXTERIOR ====================
+const LOC_EXTERIOR = [
+  // Coast & Cliffs
+  "Marsden Rock sea stack at low tide, exposed base and sea cave entrance, dusk light",
+  "Marsden Rock with thousands of seabirds circling at dusk, sky turning amber",
+  "Marsden Bay beach at dawn, single set of footprints in wet sand leading to the water",
+  "South Pier lighthouse at the mouth of the River Tyne, storm waves breaking over the wall",
+  "Souter Lighthouse standing alone on cliff edge, beam cutting through thick sea fret",
+  "Souter Lighthouse against raging North Sea storm, sky dark and moving fast",
+  "The Leas clifftop path in dense sea fret, visibility almost zero, grass flattened by wind",
+  "The Leas clifftop coastal path, wind bending the long grass, no one in sight",
+  "Frenchman's Bay, small hidden cove with dramatic rock formations, late afternoon light",
+  "Trow Rocks at low tide, exposed rock pools and razor-sharp barnacles, grey sky overhead",
+  "Trow Rocks rocky shoreline, waves retreating slowly over dark stone",
+  "Lizard Point headland, cliff edge with wild flowers and distant grey sea below",
+  "windswept beach at low tide, vast expanse of wet sand stretching to a pale horizon",
+  "rocky shoreline with crashing North Sea waves under a leaden sky",
+  "coastal cliff path overlooking grey sea, no one in sight, grass moving",
+  "empty beach at pre-dawn, sky barely lighter than the sea, horizon indistinct",
+  "seafront promenade with Victorian iron railings and peeling paint, overcast",
+  "breakwater at high tide, spray lifting heavily over the wall",
+  "tidal pools among barnacled rocks, completely still, reflecting pale sky",
+  "sand dunes with marram grass flattened by coastal wind, dusk",
+  "Sandhaven Beach, wide sandy shore in flat grey morning light, nobody present",
   "Gypsies Green seafront, empty promenade in off-season drizzle",
-  "Bents Park open field with distant sea view and overcast sky",
-  "Cleadon Hills wind-swept grassland overlooking the coast",
-  "cliff edge looking north toward Marsden, sea haze obscuring distance",
-  "coastal path at dusk, path glowing faintly between dark grass",
+  "Bents Park open field with distant sea view, heavy overcast sky",
+  "Cleadon Hills wind-swept grassland overlooking the coast, late afternoon",
+  "cliff edge looking north toward Marsden, sea haze obscuring the distance",
+  "coastal path at dusk, path glowing faintly between darkening grass on both sides",
+  "beach at closing time in October, deck chairs stacked, café shuttered, tide coming in",
+  "pier extension at night, sodium lamp reflecting in black water below",
+  "Roker-adjacent coastline, concrete sea wall with lichen, waves breaking low",
 
-  // === HARBOUR & INDUSTRIAL ===
-  "North Shields Fish Quay at 4am, empty stalls and seagulls fighting over scraps",
-  "Tyne Dock with towering cranes silhouetted against orange sodium lights",
+  // Harbour & Industrial
+  "North Shields Fish Quay at 4am, empty stalls, hose water running across concrete",
+  "Tyne Dock with towering cranes silhouetted against orange sodium lights at night",
   "derelict ship repair yard with rusted cranes and broken dry dock gates",
-  "old quayside with rusting bollards and iron chains, tide out",
-  "riverside warehouse with peeling paint and broken ventilation fan",
-  "narrow cobblestone alley near the docks, wet and dark",
-  "industrial waterfront at dusk, cranes still against orange sky",
-  "old ferry terminal waiting room with peeling paint and flickering fluorescent tubes",
-  "fish quay market stalls at dawn, hose water running across concrete",
-  "harbour wall with faded painted murals, salt-bleached",
-  "working harbour with tugboats moored in grey water",
+  "old quayside with rusting bollards and iron chains, tide fully out",
+  "industrial waterfront at dusk, cranes motionless against orange sky",
+  "fish quay market stalls at dawn, hose water running across concrete, lone figure disappearing",
+  "harbour wall with faded painted murals, salt-bleached and peeling",
+  "working harbour with tugboats moored in grey still water, early morning",
   "Mill Dam riverside quayside, cobblestones and old iron mooring rings",
-  "Harton Colliery rows, identical red brick terraces under grey sky",
-  "derelict factory floor, broken skylights letting in shafts of cold light",
-  "Lawe Top, high ground overlooking the river mouth and industrial docks",
+  "Lawe Top high ground overlooking the river mouth and industrial docks in haze",
   "rail sidings near the docks, abandoned wagons rusting in long grass",
   "coal staithes remnant, black-stained timber structure at the water's edge",
-  "old lighterman's cottage near the river, curtains drawn, light inside",
+  "River Tyne at low tide from the bank, exposed mudflat and old pilings, flat light",
+  "derelict pier structure with barnacled iron legs exposed at low tide",
+  "old rope works building, brick and corrugated iron, rusted shut, weeds at the base",
+  "South Shields ferry landing stage, gangway raised, last boat gone",
+  "River Tyne bridge looking west toward Gateshead in evening haze",
 
-  // === STREETS & TOWN ===
-  "Westoe Village, quiet Victorian terraces with perfectly trimmed hedges",
-  "Westoe Village green, damp grass and lime trees in autumn",
-  "Harton Village quiet suburban street, parked cars and net curtains",
-  "Lawe Top residential road, overlooking fog-filled river valley",
+  // Streets & Town
+  "Westoe Village, quiet Victorian terraces with perfectly trimmed hedges, Sunday morning",
+  "Westoe Village green, damp grass and lime trees in autumn, no one around",
+  "Harton Village quiet suburban street, parked cars and net curtains, overcast",
   "South Shields town centre on a wet Sunday afternoon, empty high street",
-  "empty bus shelter on Ocean Road, rain streaming down the glass",
-  "old cinema on Ocean Road with faded Closed sign and torn posters",
-  "Victorian terraced houses on a hill, identical chimneys against flat sky",
-  "pedestrian underpass with graffiti, single strip light flickering",
-  "residential back lane, wheelie bins and a torn football net",
-  "corner shop with flickering strip light, handwritten sign in window",
-  "church with mossy gravestones, iron gate slightly open",
-  "charity shop window display, mannequin in donated clothes",
-  "council estate stairwell with harsh fluorescent light and echo",
+  "empty bus shelter on Ocean Road, rain streaming down the glass, timetable flapping",
+  "old cinema on Ocean Road with faded Closed sign and torn posters, winter afternoon",
+  "Victorian terraced houses on a hill, identical chimneys against flat grey sky",
+  "pedestrian underpass with graffiti, single strip light flickering, puddle on the floor",
+  "residential back lane, wheelie bins, a torn football net, late afternoon light low",
   "council estate playground at twilight, empty swings moving in wind",
-  "narrow back alley behind the pubs, puddles reflecting neon signs",
+  "narrow back alley behind the pubs at 2am, puddles reflecting neon signs faintly",
   "junction on Ocean Road at night, traffic lights cycling for no one",
-  "terraced street in winter, chimney smoke and frosted windscreens",
-  "high street at closing time, shutters coming down, last bus pulling away",
-  "newsagent doorway at dawn, bundles of papers yet to be opened",
+  "terraced street in winter, chimney smoke rising straight up, frosted windscreens",
+  "high street at closing time, shutters coming down, last bus pulling away in rain",
+  "bus terminus at the seafront, last bus of the day pulling away in the rain",
+  "market stall covered in tarpaulin overnight, ghost of commerce, grey morning",
+  "street corner with ghost sign painted on brick, barely legible, decades old",
+  "Victorian school building exterior, arched windows, playground empty and silent",
+  "gap in terraced houses where one was demolished, exposed wallpaper visible inside",
+  "seafront arcades closed for winter, shutters down, one light still on inside",
+  "empty beach hut row in off-season, padlocked and faded paint",
+  "Ocean Road at midnight, chip paper blowing in the gutter, amber street light",
+  "war memorial in the market square at blue hour, fresh flowers left by unknown hands",
 
-  // === PUBS & SOCIAL INTERIORS ===
-  "traditional British pub interior, dark wood panelling, brass fixtures, sticky carpet",
-  "quayside pub with frosted glass windows glowing amber in the rain",
-  "pub exterior at night, light spilling onto wet pavement",
-  "empty pub lounge with pool table, fruit machine blinking in the corner",
-  "pub beer garden with weathered picnic tables and overflowing ashtray",
-  "working men's club entrance at dusk, neon sign and parked bikes",
-  "fish and chip shop interior, steamed windows and tiled walls",
-  "late-night kebab shop with harsh white lighting and condensation",
-  "seafront café with misted windows, single customer visible inside",
-  "vintage amusement arcade interior, machines lit but no players",
-  "old bingo hall with velvet curtains and rows of empty chairs",
-  "pub snug, low ceiling and horse brass, single lamp lit",
-  "social club function room set up for an event that hasn't happened yet",
-  "bookmaker shop interior, racing on the TV, nobody watching",
-  "launderette at night, machines spinning, window steamed up",
-
-  // === DOMESTIC INTERIORS — FEMALE MV ===
-  "cosy Victorian terraced living room, floral wallpaper and bay window overlooking grey street",
-  "small kitchen with mismatched tiles, kettle steaming, net curtain moving in draught",
-  "upstairs bedroom with slanted ceiling, single bed and worn floral duvet, light from street lamp outside",
-  "bathroom with claw-foot bathtub and peeling paint, candles lit along the edge",
-  "landing with carpeted stairs, framed family photos on the wall, morning light from above",
-  "sitting room with gas fire glowing, armchair by the window, rain running down the glass",
-  "front room with lace curtains, ornaments on the mantelpiece, TV on but unwatched",
-  "back garden of terraced house, small lawn, washing line with clothes, fence panels",
-  "porch of a semi-detached house, boots by the door, coat on the hook, keys on the table",
-  "kitchen table set for one, mug of tea, window looking onto grey terraced rooftops",
-  "dressing table with oval mirror, perfume bottles and hairbrush, morning light from side",
-  "narrow hallway of Victorian terrace, coat stand and tiled floor, door ajar to lit room beyond",
-  "spare bedroom used as a sewing room, fabric offcuts and a singer sewing machine",
-  "conservatory with overgrown plants, rattan chair, rain hammering the glass roof",
-  "attic room with low beams, a skylight showing cloudy sky, box of old photographs open on the floor",
-
-  // === CAFÉS & SHOPS — INTERIOR ===
-  "independent café with mismatched crockery and handwritten chalk menu",
-  "vintage charity shop interior, rails of second-hand clothes, afternoon light",
-  "old-fashioned sweet shop interior, jars lined up on wooden shelves",
-  "florist shop interior, buckets of flowers, condensation on glass front",
-  "small library reading room, wooden tables and tall shelves, afternoon quiet",
-  "hairdresser salon interior, mirrors and chrome chairs, radio on low",
-  "corner café by the seafront, formica table tops and vinyl seats",
-  "post office interior, long counter, queue markings on the floor, notice board",
-
-  // === NATURE & PARKS ===
+  // Nature & Parks
   "South Marine Park bandstand in winter, completely deserted, frost on the ironwork",
   "North Marine Park rose garden in late autumn, petals scattered on wet paths",
-  "boating lake in South Marine Park, still water reflecting pale sky",
-  "park bench with view of the sea, carved initials on the armrest",
-  "overgrown railway embankment, buddleia and bramble reclaiming the slope",
-  "allotment garden in October, bean poles bare and paths muddy",
-  "abandoned allotment shed with broken window and forgotten tools inside",
-  "municipal park with empty benches and pigeons on the path",
-  "cliff edge with wild thrift flowers in spring, sea below",
-  "woodland path with dappled light, bluebells in season",
-  "sports field at twilight, goalposts and empty terracing",
-  "Cleadon Park, Victorian walled garden, overgrown and quiet",
-  "overgrown walled garden, moss-covered brick and broken sundial",
-  "cemetery path lined with yew trees, graves disappearing into mist",
-  "riverside path at dawn, mist lying low over the Tyne",
+  "boating lake in South Marine Park, completely still water reflecting pale winter sky",
+  "park bench with carved initials on the armrest, view of the sea through bare trees",
+  "overgrown railway embankment, buddleia and bramble reclaiming the slope, autumn",
+  "allotment garden in October, bean poles bare, paths muddy, shed door ajar",
+  "municipal park with empty benches and pigeons on the path, flat overcast light",
+  "cliff edge with wild thrift flowers in spring, sea below and to the horizon",
+  "sports field at twilight, goalposts silhouetted, empty terracing behind",
+  "Cleadon Park Victorian walled garden, overgrown and quiet, moss-covered brick",
+  "overgrown walled garden, moss-covered brick and broken sundial, late afternoon",
+  "cemetery path lined with yew trees, graves disappearing into early morning mist",
+  "riverside path at dawn, mist lying low over the Tyne, no wind",
 
-  // === LIMINAL & ATMOSPHERIC ===
-  "empty multi-storey car park at night, sodium light and long shadows",
-  "pedestrian crossing at 3am, lights cycling for nobody",
-  "bus station concourse in the rain, departures board clicking",
-  "seafront shelter with peeling paint, looking out at dark sea",
-  "empty hotel function room, chairs stacked, mirror ball still turning",
-  "hospital corridor at night, linoleum and strip lighting",
-  "derelict school gymnasium, broken wall bars and dusty floor",
-  "phone box on a deserted street corner, light still working inside",
-  "underpass at dawn, moisture on the walls, distant sound of traffic",
-  "empty taxi rank at 5am, wet tarmac and first grey light",
-  // === ADDITIONAL DOMESTIC & FEMININE ===
-  "front bedroom window looking out onto terraced rooftops in early morning light",
-  "bathroom mirror with lipstick mark and condensation, single bulb lit above",
-  "childhood bedroom preserved unchanged, posters on the wall, bed made neatly",
-  "window seat with cushions, looking down onto a wet garden, book left open",
-  "kitchen at Christmas, tinsel around the cupboards, something on the stove",
-  "back bedroom at night, curtain slightly open, streetlight orange outside",
-  "small utility room with Belfast sink, coat hooks and muddy boots",
-  "terraced house front step, freshly donkey-stoned, geranium in a pot",
+  // Liminal Exterior
+  "empty multi-storey car park top level at night, sodium light and very long shadows",
+  "pedestrian crossing at 3am, lights cycling for nobody, wet tarmac",
+  "bus station concourse in the rain, departures board clicking to empty",
+  "seafront shelter with peeling paint, looking out at dark moving sea",
+  "phone box on a deserted street corner, light still working inside, rain outside",
+  "empty taxi rank at 5am, wet tarmac and first grey light on the horizon",
+  "underpass at dawn, moisture on the walls, distant sound of traffic approaching",
+  "Arbeia Roman Fort ruins, ancient stone walls under flat grey sky, no one present"
+];
 
-  // === ADDITIONAL STREET & URBAN ===
-  "South Shields ferry landing stage, gangway up, last boat gone",
-  "ocean road at midnight, chip paper blowing in the gutter",
-  "bridge over the Tyne, looking west toward Gateshead in evening haze",
-  "taxi office window, hand-written prices, flickering strip light inside",
-  "derelict pier structure with barnacled iron legs exposed at low tide",
-  "old rope works building, brick and corrugated iron, rusted shut",
-  "market stall covered in tarpaulin overnight, ghost of commerce",
-  "street corner with ghost sign painted on brick, barely legible",
-  "Victorian school building, arched windows, playground empty and silent",
-  "gap in terraced houses where one was demolished, exposed wallpaper visible",
-  "seafront arcades closed for winter, shutters down, one light still on inside",
-  "empty beach hut row in off-season, padlocked and faded",
-  "River Tyne at low tide from the bank, exposed mudflat and old pilings",
-  "St Hild and St Bede church exterior at dusk, stained glass lit from within",
-  "bus terminus at the seafront, last bus of the day pulling away in the rain",
-  // === FEMALE VOCAL MV · 感情が強く残るシーン ===
-  "small upstairs bedroom in terraced house, single bed with worn floral duvet, soft grey morning light through net curtains",
-  "kitchen table set for one person, half-drunk mug of tea, window looking onto grey terraced rooftops in rain",
-  "dressing table with oval mirror, scattered perfume bottles and hairbrush, late afternoon light from the side",
-  "window seat with cushions, open book face down, looking down at wet garden and washing line",
-  "narrow Victorian hallway, coat stand with one woman's coat, tiled floor, door slightly ajar to a lit room",
-  "bathroom with claw-foot tub, candles along the edge, condensation on the mirror, single bulb above",
-  "front bedroom window at dusk, net curtains moving slightly, street lamp orange outside",
-  "conservatory with overgrown plants, rattan chair, rain hammering the glass roof, no one sitting there",
-  "attic room with low beams and a single skylight, box of old photographs open on the floor",
-  "back garden of a terraced house at twilight, washing line with forgotten clothes still hanging",
-  "porch of a semi-detached house, boots neatly placed by the door, single key on the table inside",
-  "landing with carpeted stairs, framed family photos slightly crooked on the wall",
-  "spare bedroom used as sewing room, fabric offcuts, old Singer machine, soft light from small window",
-  "living room with gas fire glowing orange, single armchair by the window, rain running down the glass",
-  "kitchen at night, only the cooker hood light on, something simmering on the stove, empty chair",
-  "upstairs landing window looking out over the rooftops toward the distant sea at blue hour",
+// ==================== LOCATIONS: INTERIOR ====================
+const LOC_INTERIOR = [
+  // Female Artist's Room / Flat
+  "small rented bedroom in a South Shields terraced house, single bed with second-hand duvet, fairy lights around the window, acoustic guitar against the wall, notebook open on the bed",
+  "bedroom desk at night, laptop open showing a DAW, headphones around her neck, coffee going cold, streetlight orange through thin curtains",
+  "cluttered bedroom dressing table, mirror with polaroids tucked into the frame, half-used makeup scattered, one earring left behind",
+  "bedroom floor covered with handwritten lyric sheets and chord charts, laptop playing something quietly, mid-afternoon grey light",
+  "small living room of a first flat, mismatched furniture from family and charity shops, plant on the windowsill, record player on a crate",
+  "kitchen in a shared flat, 7am, kettle steaming, one mug out, nobody else awake yet, grey light from the back yard window",
+  "bathroom with condensation on the mirror, candles on the bath edge, one earring on the shelf, quiet",
+  "narrow hallway of a Victorian terrace, coat hooks heavy with jackets, guitar case leaning against the wall, boots by the door",
+  "bedroom at 3am, only the laptop screen lit, audio software open, one headphone cup pressed to one ear, everything else dark",
+  "living room floor, cross-legged in front of a small amp, practice session, tea on the carpet beside her",
+  "small bedroom wardrobe door open, clothes rail visible, outfit half-chosen and discarded on the bed",
+  "kitchen table at night, one lamp on, notebook open with unfinished lyrics, pen still in hand, cold toast on a plate",
+  "attic bedroom with low ceiling and skylight showing cloudy sky, mattress on the floor, string lights, guitar picks scattered",
+  "window seat looking down onto a wet terraced street, knees pulled up, mug in both hands, watching rain",
+  "back bedroom at night, curtain slightly open, orange streetlight falling across the bed",
+  "sewing corner of a bedroom, fabric pinned to a dress form, her own clothes altered and made, pins in a tin",
+  "bedroom mirror reflecting messy bed and fairy lights, phone held up mid-selfie, not for posting — just to remember",
+  "small home recording setup in a bedroom corner, condenser mic on a stand, acoustic treatment on the wall, headphones on hook",
 
-  // === 感情的インパクト強化ロケーション ===
-  "empty beach at dawn with single set of footprints leading toward the sea and stopping",
-  "seafront shelter in heavy rain, seat still warm, someone was here moments ago",
-  "old bandstand in South Marine Park at twilight, completely deserted, one note still in the air",
-  "quayside pub window glowing amber, silhouette of one person visible inside, not moving",
-  "narrow back alley behind the pubs at 2am, puddles reflecting neon signs, distant laughter fading",
-  "war memorial at blue hour, fresh flowers left by unknown hands, nobody around",
-  "derelict allotment shed with broken window, tools still inside as if the owner just stepped away",
-  "Victorian terraced street in winter, chimney smoke rising, only one window lit in the whole row",
-  "bus shelter on Ocean Road at 3am, rain streaming down the glass, timetable flapping in wind",
-  "fish quay at 4:30am, hose water running across concrete, lone figure disappearing into distance",
-  // === FEMALE VOCAL MV · 強く感情が残るシーン ===
-  "upstairs bedroom window at blue hour, net curtain moving slightly, distant street lamp glowing orange",
-  "kitchen sink view at dusk, unwashed mug left on the drainer, rain tapping on the window",
-  "narrow staircase with worn carpet, one handprint visible on the wall in the half-light",
-  "living room with old television on but muted, single lamp illuminating empty armchair",
-  "bathroom mirror fogged with condensation, faint lipstick mark still visible on the glass",
-  "small dressing table with open jewellery box, one earring left behind, soft morning light",
-  "back bedroom with single bed, clothes neatly folded but never worn again, curtain half drawn",
-  "front door step at night, keys still in the lock, porch light left on for someone who isn't coming",
-  "conservatory chair facing the garden, rain running down the glass, one forgotten book open on the seat",
-  "attic room with low ceiling, old suitcase open, childhood photographs scattered on the floor",
-  "landing window overlooking terraced rooftops, one light still on in the distance, everything else dark",
+  // Live Music Venues
+  "small independent music venue interior, sticky carpet, low ceiling, stage barely raised, no one in yet",
+  "pub live music room before doors open, mic stands set up, monitors angled, one working light on stage",
+  "backstage corridor of a small venue, bare concrete and exposed pipe, set list taped to the wall",
+  "green room of a small venue, mismatched sofas, rider on the table, guitar case open on the floor",
+  "empty venue stage from the wings, looking out at rows of empty standing room, house lights still on",
+  "venue loading bay at dusk, double doors open, flight case on a hand trolley, sodium light outside",
+  "sound desk position mid-floor, cables running away to the stage, one lamp, notebook with levels marked",
+  "venue bar at 6pm, chairs still on tables, staff setting up, stage barely visible behind the crowd barrier",
+  "after the show, venue floor with plastic cups and set list trodden in, house lights brutal overhead",
+  "rehearsal room in a music complex, egg box foam on the walls, shared drum kit, amp in the corner, one bare bulb",
+  "rehearsal room corridor, band names written in marker on doors, cables wound on hooks, fire exit at the end",
+  "small festival backstage tent, fold-out chairs and instrument cases, overcast sky through open flap",
+
+  // Music-Adjacent Interiors
+  "independent record shop interior, vinyl bins floor to ceiling, listening post with headphones, afternoon light from the door",
+  "record shop back room, promotional posters from decades past, storage boxes, one strip light",
+  "music college practice room, upright piano and music stand, fluorescent light, small window to corridor",
+  "studio control room, mixing console lit, outboard rack, dark glass looking into tracking room beyond",
+  "studio live room, mic in the centre, baffles around it, headphone cue mix box on the floor, quiet",
+  "guitar repair workshop, instruments in various states of disassembly, tools lined up, smells of lacquer",
+  "piano teacher's front room, upright piano against the wall, sheet music piled on top, afternoon light",
+  "community hall stage, dusty curtains and old lighting rig, chairs stacked at the sides, floor-level view",
+
+  // Domestic — Emotional Residue
+  "cosy Victorian terraced living room, floral wallpaper, bay window overlooking grey street, gas fire on",
+  "small kitchen with mismatched tiles, kettle steaming, net curtain moving in a draught from the door",
+  "upstairs bedroom with slanted ceiling, single bed and worn duvet, light from street lamp outside at night",
+  "bathroom with claw-foot bathtub, candles lit along the edge, steam still in the air, no one there",
+  "landing with carpeted stairs, framed family photos slightly crooked on the wall, morning light from above",
+  "sitting room with gas fire glowing, armchair by the window, rain running down the glass outside",
+  "front room with lace curtains, ornaments on the mantelpiece, television on but nobody watching",
+  "back garden of terraced house at twilight, washing line with forgotten clothes still hanging, fence panels",
+  "porch of a semi-detached house, boots neatly by the door, coat on the hook, keys still on the table",
+  "kitchen table set for one, mug of tea gone cold, window looking onto grey terraced rooftops in rain",
+  "spare bedroom used as a sewing room, fabric offcuts and an old Singer machine, soft window light",
+  "conservatory with overgrown plants, rattan chair, rain hammering the glass roof, forgotten cup of tea",
+  "attic room with low beams, a skylight showing cloudy sky, old suitcase open, photographs on the floor",
   "utility room with washing machine door open, last load never taken out, single bulb swinging slightly",
-  "porch with one pair of women's boots neatly placed, umbrella still wet from earlier rain",
-  "kitchen table at 3am, single candle burning, notebook open with unfinished sentence",
-  "upstairs hallway mirror reflecting the empty staircase, light from below creating long shadows",
-  // === FEMALE VOCAL MV · 特に強い感情残響シーン ===
-  "upstairs bedroom at 4am, single bedside lamp still on, open diary on the bed, rain against the window",
-  "kitchen at twilight, only the light above the sink on, half-eaten meal left on the table",
-  "living room with old record player, record still spinning slowly, no one in the room",
-  "bathroom mirror completely fogged, hand-drawn heart slowly disappearing",
-  "narrow hallway, woman's coat still hanging on the hook, keys left in the door",
-  "window seat in the front room, open book with pressed flower inside, grey light outside",
-  "back bedroom with clothes laid out on the bed as if someone was about to go out but never did",
-  "attic room with low ceiling, old suitcase half-packed, train ticket dated last year on the floor",
-  "porch at night, porch light left on, single pair of women's shoes neatly placed by the door",
-  "conservatory at dusk, rattan chair facing the rain-soaked garden, one forgotten cup of tea",
-  "dressing table with jewellery box open, one necklace left behind, soft light from the side window",
-  "landing window overlooking the terraced rooftops, one single light still burning in the distance",
-  "utility room with washing line inside, clothes still damp, single bulb swinging gently",
-  "front step at dawn, freshly swept but one small bouquet of flowers left by an unknown person",
-  "small sewing room, unfinished dress on the mannequin, sewing machine thread still trailing",
-  // === FINAL FEMALE VOCAL MV · 感情残響シーン最終追加 ===
-  "upstairs bedroom at 4:17am, bedside lamp still on, open diary with unfinished sentence, rain softly tapping the window",
-  "kitchen table at twilight, single chair pulled out, half-drunk cup of tea gone cold, window fogged with breath",
-  "living room with old record player, record still slowly spinning though the song ended minutes ago",
-  "bathroom mirror completely fogged except for one small hand-drawn heart slowly fading",
-  "narrow hallway, woman's coat still hanging, one sleeve slightly damp from earlier rain, keys left in the door",
-  "window seat with open book face down, pressed flower fallen onto the cushion, grey light outside",
-  "back bedroom, clothes carefully laid out on the bed as if someone was about to go out but changed their mind",
-  "attic room, old suitcase half-packed and then abandoned, train ticket dated three years ago lying on the floor",
-  "porch light left on at 2am, single pair of women's shoes neatly placed, waiting for someone who isn't coming home",
-  "conservatory at dusk, rattan chair facing the rain-soaked garden, one forgotten cup of tea on the table",
-  "dressing table with jewellery box open, one silver necklace left behind, soft morning light catching the dust in the air",
-  "landing window overlooking the terraced rooftops, only one window still lit in the entire row, everything else dark",
-  "utility room, washing machine door open, last load of clothes never taken out, single bulb swinging gently",
-  "front step at dawn, freshly swept but one small bouquet of white flowers left by an unknown person",
-  "small sewing room, unfinished dress still on the mannequin, sewing machine thread trailing across the floor like a question"
+  "front door step at night, porch light on, single pair of women's shoes neatly placed, no one coming",
+  "kitchen at 3am, single candle burning, notebook open with an unfinished sentence, everything else dark",
+  "living room with old record player, record still slowly spinning after the song ended, no one in the room",
+  "bathroom mirror completely fogged, one faint hand-drawn heart slowly fading from the condensation",
+  "upstairs bedroom at 4am, bedside lamp still on, open diary on the bed, rain softly tapping the window",
+  "dressing table with jewellery box open, one silver necklace left behind, morning dust in the light",
+  "landing window overlooking terraced rooftops, only one window still lit in the entire row, everything dark",
+  "back bedroom, clothes laid out on the bed as if someone was about to go out but never did",
+  "window seat in the front room, open book with pressed flower inside, grey afternoon light",
+  "narrow staircase with worn carpet, one handprint visible on the wall in the half-light",
+
+  // Pubs, Cafés & Social
+  "traditional British pub interior, dark wood panelling, brass fixtures, sticky carpet, amber light",
+  "quayside pub with frosted glass windows glowing amber in the rain",
+  "empty pub lounge with pool table and fruit machine blinking in the corner, mid-afternoon",
+  "pub beer garden with weathered picnic tables and overflowing ashtray, overcast September",
+  "working men's club function room set up for an event that hasn't happened yet",
+  "seafront café with misted windows, single customer visible inside, afternoon light",
+  "vintage amusement arcade interior, machines lit but no players, seaside off-season",
+  "old bingo hall with velvet curtains and rows of empty chairs, house lights still on",
+  "launderette at night, machines spinning, window completely steamed up, quiet",
+  "independent café with mismatched crockery and handwritten chalk menu, morning",
+  "corner café by the seafront, formica tabletops and vinyl seats, radio on low",
+  "fish and chip shop interior, steamed windows and tiled walls, queue marks on the floor",
+  "pub snug, low ceiling and horse brass, single lamp lit, nobody else in the room"
 ];
 
-const TIMES = [
-  "golden hour at sunset","blue hour just after sunset","pre-dawn darkness with first light on horizon",
-  "harsh midday overcast light","3am under orange sodium streetlights","late afternoon with long shadows",
-  "early morning fog lifting off the sea","dusk, sky shifting from pink to deep blue",
-  "midnight with moonlight on water","overcast midday, flat diffused light",
-  "dawn breaking over the North Sea","twilight with first stars appearing",
-  "late evening with pub lights spilling onto wet pavement","morning rush hour grey light",
-  "stormy afternoon with dark sky"
-];
+// ==================== WEATHER: INTERIOR (felt not seen) ====================
+const WEATHER_INTERIOR = {
+  any: [
+    "rain audible on the window, not visible from this angle",
+    "distant thunder, nothing yet hitting the glass",
+    "wind finding the gaps in old window frames, curtain moving slightly",
+    "muffled street sound after heavy rain has stopped",
+    "the particular stillness of a foggy day felt through closed windows",
+    "heating ticking on against cold outside, temperature just managed",
+    "double-glazed silence, weather happening elsewhere",
+    "grey light pressing against the window, no direction to it",
+    "the sound of a neighbour's television through a shared wall",
+    "dripping from a gutter outside, irregular rhythm"
+  ],
+  spring: [
+    "cold still coming through the single-glazed window despite the calendar",
+    "light rain on the glass, spring not yet decided",
+    "birdsong just audible through the closed window, first warmth outside"
+  ],
+  summer: [
+    "grey British summer light, warmer than it looks from inside",
+    "rare actual warmth coming through the glass, window cracked open",
+    "heavy overcast outside making the room feel later than it is"
+  ],
+  autumn: [
+    "dead leaves audible against the window in the wind",
+    "the heating coming on for the first time this year, smell of dust burning off",
+    "rain starting, the sound of it changing as it gets heavier"
+  ],
+  winter: [
+    "frost on the inside of the single-glazed window, breath visible",
+    "wind rattling the window frame, cold coming through anyway",
+    "snow light outside making the room look different, brighter and quieter"
+  ]
+};
 
-const WEATHER = [
-  "heavy North Sea fog rolling in","driving rain with wind-blown puddles",
-  "overcast with brooding grey clouds","rare burst of winter sunshine",
-  "drizzle and low mist","storm approaching, dark churning sky",
-  "clear cold winter day, sharp light","thick sea fret reducing visibility",
-  "light rain on grey sea","gusty wind bending grass and trees",
-  "overcast and oppressive, air heavy with moisture","dramatic storm clouds breaking apart",
-  "snow flurries over the sea","icy clear night with sharp stars",
-  "soft diffused light through thin cloud cover"
+// ==================== LILY-SPECIFIC INTERIOR ADDITIONS ====================
+const LOC_INTERIOR_LILY = [
+  // Emotional distance / miscommunication scenes
+  "kitchen table with two mugs, one untouched, one drained, chairs not pushed back in",
+  "phone face-down on a bed, screen dark, message sent and not yet read",
+  "two chairs angled toward each other with a gap between them, one cushion disturbed",
+  "voicemail left on a counter, phone showing a missed call, no one listening yet",
+  "a handwritten note on the kitchen table, one corner lifted, not yet finished",
+  "bedroom with two sides visible — one made, one not, morning already past",
+  "small living room, television off, one glass of water on the floor by the sofa",
+  "front door from inside, keys in the lock, coat gone from the hook, only her coat left",
+  "window condensation with a word half-written and then rubbed out",
+  "notebook open to a page of crossed-out lines, pen resting across it",
+  // Warmth that doesn't quite reach
+  "kitchen with the oven on for warmth, no food cooking, steam from a mug on the counter",
+  "reading lamp lit in the corner of a room, the rest in shadow, chair empty",
+  "record player needle at the end of a side, clicking quietly, no one there to lift it",
+  "bedside lamp still on at noon, curtains not yet opened, bed half-made",
+  "gas fire on low, no one sitting near it, warmth going into the room without purpose",
+  // South Shields domestic specifics
+  "bay window of a Victorian terraced house in South Shields, net curtain, grey rooftops visible beyond",
+  "back bedroom overlooking the shared back lane, wheelie bins and a neighbour's light on",
+  "staircase of a South Shields terraced house, carpet worn in the centre, photos in frames going up",
+  "kitchen of a Westoe Village house, original tiles, window onto a small back yard with a wall",
+  "front room with the good sofa only used for guests, ornaments on the mantelpiece, nobody sitting there"
 ];
+const TIMES = {
+  any: [
+    "golden hour at sunset, last light cutting low","blue hour just after sunset, sky deep indigo",
+    "pre-dawn darkness with first cold light on the horizon","harsh midday overcast, flat and even",
+    "3am under orange sodium streetlights","late afternoon, long shadows and low sun",
+    "early morning fog lifting slowly off the sea","dusk, sky shifting from pink to deep blue",
+    "midnight with moonlight on still water","dawn breaking over the North Sea",
+    "twilight with first stars barely appearing","late evening, pub lights spilling onto wet pavement",
+    "stormy afternoon, dark sky and fast-moving clouds","4:30am, not quite dark, not quite light"
+  ],
+  spring: [
+    "March dawn, pale cold light and frost still on the grass",
+    "April morning, thin cloud breaking with soft light",
+    "early spring afternoon, unexpected warmth in the air",
+    "spring dusk, sky clean and sharp after rain",
+    "late April evening, light lasting longer than expected"
+  ],
+  summer: [
+    "midsummer golden hour, light almost horizontal",
+    "August midday, bleached and harsh overhead sun",
+    "summer evening, still warm at 9pm, light fading slowly",
+    "grey August bank holiday afternoon, disappointing light",
+    "summer dawn before 5am, seagulls already circling"
+  ],
+  autumn: [
+    "October dusk, amber light lasting only minutes",
+    "November blue hour, darkness arriving early",
+    "autumn midday, low sun already casting long shadows",
+    "late October evening, clocks just gone back, sudden dark",
+    "September golden hour, warmth still in the light"
+  ],
+  winter: [
+    "December 3pm, already nearly dark",
+    "January dawn, pale sky and sharp frost on every surface",
+    "winter midnight, sodium light and absolute stillness",
+    "February afternoon, flat grey light all day",
+    "winter blue hour at 4pm, day already ending"
+  ]
+};
 
-const SEASONS = [
-  "bleak midwinter","late autumn with bare trees","early spring, cold and grey",
-  "overcast British summer","November with fallen leaves on wet pavement",
-  "February frost on windows","October with rust-coloured leaves",
-  "March, daffodils struggling in wind","grey August bank holiday",
-  "December with Christmas lights in rain"
-];
+// ==================== WEATHER ====================
+const WEATHER = {
+  any: [
+    "heavy North Sea fog rolling in off the water","driving rain with wind-blown puddles on flat ground",
+    "overcast with brooding grey cloud, no horizon","rare burst of weak winter sunshine",
+    "drizzle and low coastal mist","storm approaching, dark churning sky",
+    "clear cold day, sharp light and long shadows","thick sea fret reducing visibility to metres",
+    "light rain on grey sea","gusty wind bending every surface",
+    "overcast and oppressive, air heavy with moisture","dramatic storm clouds breaking apart",
+    "snow flurries blowing off the sea","icy clear night, breath visible",
+    "soft diffused light through thin cloud cover"
+  ],
+  spring: ["light spring rain, air fresh and clean","overcast but brightening, hazy and soft","blustery and cold still, season not decided yet","clear and cold, spring trying to arrive"],
+  summer: ["overcast British summer, flat light","humid and grey, threat of rain","rare clear warm day, sharp colours","post-rain clarity, everything saturated"],
+  autumn: ["persistent autumn drizzle, leaves on wet pavement","wind and heavy cloud, fast-moving sky","crisp and dry, high visibility, cold in the shadows","morning mist burning off slowly"],
+  winter: ["bitter North Sea wind, horizontal sleet","frozen fog, visibility close to nothing","clear and freezing, every surface sharp","snow not settling but trying"]
+};
 
-const MOODS = [
-  "melancholic and isolated","eerily quiet and still","raw and documentary",
-  "romantically melancholic","haunting and atmospheric","tense and unsettled",
-  "nostalgic and bittersweet","cold and detached","dreamlike and hazy",
-  "stark and desolate","intimate and confessional","gritty and real",
-  "lyrical and contemplative","oppressive and heavy","quietly beautiful"
-];
+// ==================== SEASONS ====================
+const SEASONS_TEXT = {
+  spring: ["early spring, cold and grey, season not yet decided","March, daffodils struggling in wind","April, first warmth arriving then leaving again"],
+  summer: ["overcast British summer","grey August bank holiday","midsummer, too bright then suddenly not"],
+  autumn: ["late autumn, bare branches against pale sky","October with fallen leaves on wet pavement","November, light failing earlier every day"],
+  winter: ["bleak midwinter, no colour anywhere","February frost on every window","December, darkness arriving in the afternoon"],
+  any: ["bleak midwinter","late autumn, bare trees","early spring, cold and grey","overcast British summer","November, leaves on wet pavement","February frost","October rust","grey August bank holiday","December, Christmas lights in rain","March, daffodils in wind"]
+};
 
+// ==================== CAMERA ====================
 const CAMERA = [
-  "wide angle 24mm, vast sky dominating frame","50mm lens, natural perspective","85mm portrait lens, shallow depth of field",
-  "long telephoto 200mm, compressed perspective","extreme wide angle, distorted horizon",
-  "handheld, slightly unsteady, documentary feel","locked-off static shot, composed",
-  "low angle looking up at sky","high angle looking down at figure",
-  "through dirty glass, reflections layered","rack focus from foreground to background",
-  "silhouette against bright sky","slow dolly move, subtle motion blur",
-  "extreme close-up of texture and surface","bird's eye view from above"
+  "wide angle 24mm, vast North Sea sky dominating the frame, horizon low",
+  "50mm lens, natural perspective, nothing exaggerated, flat British light",
+  "85mm portrait lens, shallow depth of field, sea fret softening the background",
+  "long telephoto 200mm, compressed distance, town and sea collapsed together",
+  "extreme wide angle, distorted horizon stretching the North Sea flat",
+  "handheld, slightly unsteady, documentary feel, natural available light only",
+  "locked-off static shot, completely still, nothing moving in the frame",
+  "low angle looking up, building edge against flat grey sky",
+  "high angle looking down at wet tarmac, surface and its reflection",
+  "shooting through sea fret, subject at medium distance, edges dissolving into grey",
+  "shooting into flat grey North Sea light, no shadow, cold and even",
+  "through condensation on glass, interior warmth blurred against exterior grey",
+  "lens pointed directly into flat overcast sky, sun not locatable",
+  "extreme close-up of salt-worn surface, texture filling the entire frame",
+  "silhouette against the grey sea, sky and water the same tone",
+  "rack focus from rain on glass to wet street beyond, both briefly sharp",
+  "over-shoulder looking out a window, interior dark, exterior grey",
+  "slow dolly along a terraced street, doors and windows repeating",
+  "shooting along the pier wall, perspective lines pulling toward open sea",
+  "through a gap between two buildings, sliver of grey sea visible at the end"
 ];
 
+// ==================== STYLE ====================
 const STYLE = [
-  "35mm film grain, muted desaturated colour palette","digital cinema, high contrast teal and orange grade",
-  "bleach bypass processing, desaturated with high contrast","vintage Super 8 film aesthetic",
-  "photorealistic cinematic render","neo-noir with deep shadows and cold highlights",
-  "British social realism, unflinching naturalism","painterly with visible brush texture",
-  "infrared photography aesthetic, surreal tones","long exposure with light trails",
-  "dusk photography, highly detailed","hyperrealistic CGI environment",
-  "gritty urban photography style","soft romantic film photography",
-  "stark black and white, high contrast"
+  // Director references
+  "Shane Meadows aesthetic — handheld realism, North England working class, natural light, no glamour",
+  "Ken Loach visual language — unflinching social realism, flat light, unposed, documentary truthfulness",
+  "Andrea Arnold style — close and intimate, texture over beauty, rain and grey as emotional states",
+  "Lynne Ramsay influence — fragmented, sensory, ordinary objects carrying unbearable weight",
+  "Clio Barnard aesthetic — hybrid documentary and fiction, North England locations, quiet devastation",
+  "Barry Jenkins-influenced colour work — muted palette with moments of deep saturated warmth breaking through",
+  // Photographic references
+  "35mm film grain, muted desaturated palette, bleached greys and dirty whites",
+  "digital cinema, flat colour grade, low contrast, North Sea palette — grey, slate, pale sand",
+  "bleach bypass processing, desaturated with retained contrast, no warmth in the shadows",
+  "vintage Super 8 aesthetic, warm and unstable, edges soft, time already receding",
+  "long exposure, light trails and motion blur, stillness broken by movement",
+  "stark black and white, high contrast, North East light, no mid-tones spared",
+  "muted colour palette, very low saturation, cold blue in shadows, pale yellow in highlights",
+  "cold blue grade throughout, winter coastal light, warmth only where artificial",
+  "soft romantic 35mm grain, warmth in the highlights, sadness underneath",
+  "gritty available-light photography, no correction, no grade, what was there"
 ];
 
+// ==================== ATMOSPHERE DATA ====================
 const PERCEPTION = [
-  "slight focus drift, as if the lens is struggling to settle",
-  "subtle temporal lag, movement feels delayed",
-  "soft motion blur lingering after stillness",
-  "light flickers unnaturally, barely perceptible",
-  "colors slightly misaligned, like a memory offset",
-  "depth feels inconsistent, foreground and background blending",
-  "visual noise creeping in like analog signal decay",
-  "frame feels almost still, but not completely frozen"
+  "slight focus drift, as if the lens is struggling to settle on a subject",
+  "subtle temporal lag, movement feels fractionally delayed",
+  "soft motion blur lingering after stillness returns",
+  "light flickers unnaturally, barely perceptible, once",
+  "colours slightly misaligned, like a memory that isn't quite accurate",
+  "depth feels inconsistent, foreground and background quietly merging",
+  "visual noise creeping in like analog signal slowly decaying",
+  "frame feels almost still, but not completely frozen in time",
+  "edges of the frame slightly darker, attention pulled inward",
+  "one light source behaves differently from all the others"
 ];
 
 const CORE_FIXED = "as if something unheard is still present";
 
-const CORE_VARIATION = [
-  "a lingering emotional residue that cannot be resolved",
-  "the environment feels shaped by an invisible memory",
-  "as if time refuses to fully move forward"
+const CORE_VARIATION_MODERATE = [
+  "a lingering emotional residue that cannot be fully resolved",
+  "the environment feels shaped by an invisible recent memory",
+  "as if time refuses to fully move forward here",
+  "the space holds something that has no name yet",
+  "a presence that is felt but cannot be located"
+];
+
+const CORE_VARIATION_HEAVY = [
+  "the image carries a grief that predates the person looking at it",
+  "something ended here and the space has not recovered",
+  "the silence is not peaceful — it is the silence after",
+  "the light falls as if it is still waiting for someone",
+  "as if the moment is trying to repeat itself and cannot"
 ];
 
 const FIELD_COLORS = ["#67e8f9","#fcd34d","#86efac","#fda4af","#c084fc","#a5f3fc","#d9f99d","#fed7aa"];
 
-function generate() {
-  generated++;
-  document.getElementById("counter").textContent = `${generated} generated`;
+// ==================== UI CONTROLS ====================
+function setSceneType(t) {
+  currentSceneType = t;
+  document.querySelectorAll('[id^="scene-"]').forEach(b => b.classList.remove('active-scene'));
+  document.getElementById('scene-' + t).classList.add('active-scene');
+}
 
-  const location = pick(LOCATIONS);
-  const time = pick(TIMES);
-  const weather = pick(WEATHER);
-  const season = pick(SEASONS);
-  const mood = pick(MOODS);
-  const camera = pick(CAMERA);
-  const style = pick(STYLE);
+function setSeason(s) {
+  currentSeason = s;
+  document.querySelectorAll('[data-season]').forEach(b => {
+    b.className = 'selector-btn';
+    if (b.dataset.season === s) {
+      if (s === 'any') b.classList.add('active-scene');
+      else b.classList.add('active-' + s);
+    }
+  });
+}
 
-  const perception = Math.random() < 0.35 ? pick(PERCEPTION) : null;
+function setAtmosphere(a) {
+  currentAtmosphere = a;
+  ['subtle','moderate','heavy'].forEach(k => {
+    const btn = document.getElementById('atmo-' + k);
+    btn.className = 'selector-btn';
+    if (k === a) btn.classList.add('active-' + k);
+  });
+}
 
-  const variation = Math.random() < 0.5 ? pick(CORE_VARIATION) : null;
+// ==================== LOCK SYSTEM ====================
+function toggleLock(key) { lockedFields[key] = !lockedFields[key]; renderFields(); }
+function isLocked(key)   { return !!lockedFields[key]; }
+
+// ==================== REROLL ====================
+function reroll(key) {
+  if (isLocked(key)) return;
+  const isInt = currentSceneType === 'interior';
+  const locPool = isInt ? [...LOC_INTERIOR, ...LOC_INTERIOR_LILY] : LOC_EXTERIOR;
+  const timePool = TIMES[currentSeason] || TIMES.any;
+  const weatherPool = isInt
+    ? (WEATHER_INTERIOR[currentSeason] || WEATHER_INTERIOR.any)
+    : (WEATHER[currentSeason] || WEATHER.any);
+  const seasonPool = SEASONS_TEXT[currentSeason] || SEASONS_TEXT.any;
+  if      (key === 'location')   lastVals.location   = pick(locPool);
+  else if (key === 'season')     lastVals.season     = pick(seasonPool);
+  else if (key === 'time')       lastVals.time       = pick(timePool);
+  else if (key === 'weather')    lastVals.weather    = pick(weatherPool);
+  else if (key === 'mood')       lastVals.mood       = pick(MOODS);
+  else if (key === 'camera')     lastVals.camera     = pick(CAMERA);
+  else if (key === 'style')      lastVals.style      = pick(STYLE);
+  else if (key === 'perception') lastVals.perception = rollPerception();
+  rebuildPromptAndDisplay();
+}
+
+const MOODS = [
+  // Lily-specific emotional language
+  "the quiet space between two people who have already decided",
+  "emotional distance dressed up as calm",
+  "warmth that never quite reaches where it was aimed",
+  "words said in the wrong order, landing wrong",
+  "post-breakup clarity that feels almost like peace but isn't",
+  "homesick for a version of a place that only exists in memory",
+  "quiet rage with nowhere to direct itself",
+  "the specific loneliness of being understood but not known",
+  "suspended mid-sentence, everything still waiting",
+  "observational detachment, watching her own life from slightly outside",
+  "miscommunication settled like sediment, no longer argued over",
+  "intimacy that stopped just short of arriving",
+  // South Shields atmosphere
+  "the weight of a place that doesn't know it's beautiful",
+  "working-class melancholy without self-pity",
+  "provincial and proud and quietly restless",
+  "the specific flatness of a North East Sunday afternoon",
+  "a town that shaped you whether you wanted it to or not",
+  "longing for elsewhere while standing in the place you came from",
+  // General cinematic
+  "melancholic and isolated","eerily quiet and still",
+  "haunting and atmospheric","nostalgic and bittersweet",
+  "cold and detached","dreamlike and hazy",
+  "stark and desolate","intimate and confessional",
+  "lyrical and contemplative","heavy with something unspoken",
+  "emotionally ambiguous, neither sad nor happy",
+  "grief-adjacent but not quite grief",
+  "suspended, as if mid-breath"
+];
+
+function rollPerception() {
+  if (currentAtmosphere === 'subtle') {
+    return Math.random() < 0.20 ? pick(PERCEPTION) : null;
+  } else if (currentAtmosphere === 'moderate') {
+    return Math.random() < 0.55 ? pick(PERCEPTION) : null;
+  } else {
+    return pick(PERCEPTION); // heavy: always
+  }
+}
+
+function rollCoreVariation() {
+  if (currentAtmosphere === 'subtle')   return null;
+  if (currentAtmosphere === 'moderate') return Math.random() < 0.6 ? pick(CORE_VARIATION_MODERATE) : null;
+  // heavy: always, and sometimes double
+  const v1 = pick(CORE_VARIATION_HEAVY);
+  const extra = Math.random() < 0.4 ? pick(CORE_VARIATION_MODERATE) : null;
+  return extra ? `${v1}, ${extra}` : v1;
+}
+
+// ==================== REBUILD ====================
+function rebuildPromptAndDisplay() {
+  const v = lastVals;
+  const variation = rollCoreVariation();
 
   const parts = [
-    `South Shields, Tyne and Wear, North East England`,
-    location,
-    season,
-    time,
-    weather,
-    `mood: ${mood}`,
-    camera,
-    style,
-    ...(perception ? [perception] : []),
+    "South Shields, Tyne and Wear, North East England",
+    v.location,
+    v.season,
+    v.time,
+    v.weather,
+    `mood: ${v.mood}`,
+    v.camera,
+    v.style,
+    ...(v.perception ? [v.perception] : []),
     CORE_FIXED,
     ...(variation ? [variation] : []),
     "cinematic music video background, no people, ultra detailed, high resolution"
   ];
 
-  currentPrompt = parts.join(", ");
-
-  const fields = [
-    { label: "ロケーション", value: location, color: FIELD_COLORS[0] },
-    { label: "季節", value: season, color: FIELD_COLORS[1] },
-    { label: "時間帯", value: time, color: FIELD_COLORS[2] },
-    { label: "天気", value: weather, color: FIELD_COLORS[3] },
-    { label: "ムード", value: mood, color: FIELD_COLORS[4] },
-    { label: "カメラ", value: camera, color: FIELD_COLORS[5] },
-    { label: "スタイル", value: style, color: FIELD_COLORS[6] },
-  ];
-
-  if (perception) fields.push({ label: "知覚歪曲", value: perception, color: "#c084fc", rare: true });
-
-  const fieldsHTML = fields.map(f => `
-    <div class="field">
-      <div class="field-label">${f.label}</div>
-      <div class="field-value" style="color:${f.color}">${f.value}</div>
-    </div>
-  `).join("");
-
-  document.getElementById("result").innerHTML = `
-    <div class="fields animate-in">${fieldsHTML}</div>
-    <hr class="divider">
-    <div class="prompt-label">画像AIにコピー</div>
-    <div class="prompt-text">${currentPrompt}</div>
-    <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">Copy</button>
-  `;
-
-  document.getElementById("emptyState").style.display = "none";
-  document.getElementById("result").style.display = "block";
-  document.getElementById("saveBtn").style.display = "block";
+  currentPrompt = parts.filter(Boolean).join(", ");
+  document.getElementById("finalPrompt").value = currentPrompt;
+  renderFields();
 }
 
-function copyPrompt() {
-  if (!currentPrompt) return;
-  navigator.clipboard.writeText(currentPrompt).then(() => {
-    const btn = document.getElementById("copyBtn");
-    btn.textContent = "Copied ✓"; btn.classList.add("copied");
-    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 2000);
+function renderFields() {
+  const v = lastVals;
+  const container = document.getElementById("displayFields");
+
+  const fields = [
+    { label: "Location",    value: v.location,   color: FIELD_COLORS[0], key: "location" },
+    { label: "Season",      value: v.season,     color: FIELD_COLORS[1], key: "season" },
+    { label: "Time",        value: v.time,        color: FIELD_COLORS[2], key: "time" },
+    { label: "Weather",     value: v.weather,     color: FIELD_COLORS[3], key: "weather" },
+    { label: "Mood",        value: v.mood,        color: FIELD_COLORS[4], key: "mood" },
+    { label: "Camera",      value: v.camera,      color: FIELD_COLORS[5], key: "camera" },
+    { label: "Style",       value: v.style,       color: FIELD_COLORS[6], key: "style" },
+    ...(v.perception ? [{ label: "Perception ✦", value: v.perception, color: "#c084fc", key: "perception", rare: true }] : []),
+  ];
+
+  container.innerHTML = fields.map(f => {
+    const locked = isLocked(f.key);
+    return `
+      <div class="field-row ${locked ? 'is-locked' : ''} ${f.rare ? 'rare-row' : ''}">
+        <div class="field-label">${f.label}</div>
+        <div class="field-value" style="color:${f.color}">
+          ${f.value}${f.rare ? '<span class="rare-badge" style="color:#c084fc">rare</span>' : ''}
+        </div>
+        <div class="btn-group">
+          <button class="lock-btn ${locked ? 'locked' : ''}" onclick="toggleLock('${f.key}')" title="${locked ? 'Unlock' : 'Lock'}">${locked ? '🔒' : '🔓'}</button>
+          <button class="reroll-btn" onclick="reroll('${f.key}')" title="Re-roll">🔄</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ==================== GENERATE ====================
+function generateAll() {
+  generated++;
+  document.getElementById("counter").textContent = `${generated} generated`;
+
+  const isInt = currentSceneType === 'interior';
+  const locPool     = isInt ? [...LOC_INTERIOR, ...LOC_INTERIOR_LILY] : LOC_EXTERIOR;
+  const timePool    = TIMES[currentSeason]   || TIMES.any;
+  const weatherPool = isInt
+    ? (WEATHER_INTERIOR[currentSeason] || WEATHER_INTERIOR.any)
+    : (WEATHER[currentSeason] || WEATHER.any);
+  const seasonPool  = SEASONS_TEXT[currentSeason] || SEASONS_TEXT.any;
+
+  // Preserve locked fields
+  const preserved = {};
+  Object.keys(lockedFields).forEach(k => {
+    if (lockedFields[k] && lastVals[k] !== undefined) preserved[k] = lastVals[k];
   });
+
+  lastVals = {
+    location:   preserved.location   || pick(locPool),
+    season:     preserved.season     || pick(seasonPool),
+    time:       preserved.time       || pick(timePool),
+    weather:    preserved.weather    || pick(weatherPool),
+    mood:       preserved.mood       || pick(MOODS),
+    camera:     preserved.camera     || pick(CAMERA),
+    style:      preserved.style      || pick(STYLE),
+    perception: preserved.perception !== undefined ? preserved.perception : rollPerception(),
+  };
+
+  document.getElementById("emptyState").style.display = "none";
+  document.getElementById("displayFields").style.display = "flex";
+  document.getElementById("promptBox").style.display = "block";
+  document.getElementById("saveBtn").style.display = "block";
+
+  rebuildPromptAndDisplay();
+}
+
+// ==================== COPY / SAVE ====================
+function copyPrompt() {
+  const ta = document.getElementById("finalPrompt");
+  if (!ta.value) return;
+  ta.select(); ta.setSelectionRange(0, 99999);
+  try { document.execCommand("copy"); } catch(e) {}
+  navigator.clipboard?.writeText(ta.value).catch(()=>{});
+  const btn = document.getElementById("copyBtn");
+  btn.textContent = "Copied ✓"; btn.classList.add("copied");
+  setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 2000);
 }
 
 function savePrompt() {
   if (!currentPrompt) return;
-  let saved = JSON.parse(localStorage.getItem("ss_scene_v1") || "[]");
+  let saved = JSON.parse(localStorage.getItem("ss_scene_v2") || "[]");
   if (saved.includes(currentPrompt)) return;
   saved.unshift(currentPrompt);
-  localStorage.setItem("ss_scene_v1", JSON.stringify(saved.slice(0, 30)));
+  localStorage.setItem("ss_scene_v2", JSON.stringify(saved.slice(0, 30)));
+  renderSaved();
+}
+
+function deleteSaved(index) {
+  let saved = JSON.parse(localStorage.getItem("ss_scene_v2") || "[]");
+  saved.splice(index, 1);
+  localStorage.setItem("ss_scene_v2", JSON.stringify(saved));
   renderSaved();
 }
 
 function renderSaved() {
-  const saved = JSON.parse(localStorage.getItem("ss_scene_v1") || "[]");
+  const saved = JSON.parse(localStorage.getItem("ss_scene_v2") || "[]");
   const section = document.getElementById("savedSection");
-  const list = document.getElementById("savedList");
+  const list    = document.getElementById("savedList");
   if (saved.length === 0) { section.style.display = "none"; return; }
   section.style.display = "block";
-  list.innerHTML = saved.map((p, i) => `<div class="saved-item" data-index="${i}">${p}</div>`).join("");
-  document.querySelectorAll(".saved-item").forEach(el => {
-    el.onclick = () => navigator.clipboard.writeText(saved[el.dataset.index]);
+  list.innerHTML = saved.map((p, i) => `
+    <div class="saved-item">
+      <div class="saved-item-text" data-index="${i}">${p}</div>
+      <button class="saved-delete" onclick="deleteSaved(${i}); event.stopPropagation();">✖</button>
+    </div>
+  `).join("");
+  document.querySelectorAll(".saved-item-text").forEach(el => {
+    el.onclick = () => {
+      const ta = document.getElementById("finalPrompt");
+      ta.value = saved[el.dataset.index];
+      ta.select();
+      try { document.execCommand("copy"); } catch(e) {}
+      navigator.clipboard?.writeText(saved[el.dataset.index]).catch(()=>{});
+    };
   });
 }
 
